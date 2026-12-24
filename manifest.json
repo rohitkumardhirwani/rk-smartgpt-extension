@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "RK Smart GPT",
+  "short_name": "RK Smart GPT",
+  "version": "1.0.0",
+  "description": "A floating AI workspace for chat, captions, programming, and code testing.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open RK Smart GPT",
+    "default_icon": {
+      "16": "icons/rk-16.png",
+      "32": "icons/rk-32.png",
+      "48": "icons/rk-48.png",
+      "128": "icons/rk-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/rk-16.png",
+    "32": "icons/rk-32.png",
+    "48": "icons/rk-48.png",
+    "128": "icons/rk-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-chat": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+1"
+      },
+      "description": "Open RK Smart GPT chat"
+    },
+    "open-caption": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+2"
+      },
+      "description": "Open RK Smart GPT caption writer"
+    },
+    "open-programming": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+3"
+      },
+      "description": "Open RK Smart GPT programming"
+    },
+    "open-testing": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+4"
+      },
+      "description": "Open RK Smart GPT testing"
+    }
+  }
+}
